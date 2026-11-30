@@ -1,0 +1,37 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: feedme
+
+resources:
+  - ../../base
+  - issuer.yaml
+  - certificate.yaml
+  - gateway.yaml
+  - httproute.yaml
+  - backend-hpa.yaml
+
+patches:
+  - target:
+      kind: Deployment
+    patch: |-
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value:
+          workload.lyfoo.space/feedme: "true"
+  - target:
+      kind: StatefulSet
+      name: mongodb
+    patch: |-
+      - op: add
+        path: /spec/template/spec/nodeSelector
+        value:
+          workload.lyfoo.space/feedme: "true"
+
+images:
+  - name: feedme-backend
+    newName: registry.digitalocean.com/ongyy/fmp-be
+    newTag: latest
+  - name: feedme-frontend
+    newName: registry.digitalocean.com/ongyy/fmp-fe
+    newTag: latest

@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: feedme
+
+resources:
+  - ../../base
+
+images:
+  - name: feedme-backend
+    newName: feedme-backend
+    newTag: latest
+  - name: feedme-frontend
+    newName: feedme-frontend
+    newTag: latest
