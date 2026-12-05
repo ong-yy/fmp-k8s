@@ -11,23 +11,6 @@ resources:
   - httproute.yaml
   - backend-hpa.yaml
 
-patches:
-  - target:
-      kind: Deployment
-    patch: |-
-      - op: add
-        path: /spec/template/spec/nodeSelector
-        value:
-          workload.lyfoo.space/feedme: "true"
-  - target:
-      kind: StatefulSet
-      name: mongodb
-    patch: |-
-      - op: add
-        path: /spec/template/spec/nodeSelector
-        value:
-          workload.lyfoo.space/feedme: "true"
-
 images:
   - name: feedme-backend
     newName: registry.digitalocean.com/ongyy/fmp-be
