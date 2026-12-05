@@ -1,5 +1,8 @@
 # Kubernetes deployment
 
+Monitoring and recovery verification are documented in
+[`observability/README.md`](observability/README.md).
+
 The manifests use a conventional Kustomize layout:
 
 ```text
