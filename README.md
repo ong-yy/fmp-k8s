@@ -3,7 +3,7 @@
 The manifests use a conventional Kustomize layout:
 
 ```text
-k8s/
+fmp-k8s/
 ├── base/                  # Environment-independent workloads and services
 └── overlays/
     ├── local/             # Local image and ClusterIP service
@@ -24,8 +24,8 @@ For a local cluster, load the image into the cluster if required (for example,
 manifests:
 
 ```sh
-kubectl kustomize k8s/overlays/local
-kubectl apply -k k8s/overlays/local
+kubectl kustomize fmp-k8s/overlays/local
+kubectl apply -k fmp-k8s/overlays/local
 kubectl -n feedme rollout status statefulset/mongodb
 kubectl -n feedme rollout status deployment/backend
 kubectl -n feedme rollout status deployment/frontend
@@ -69,11 +69,11 @@ Update `newName` and `newTag` in
 cluster if the registry is private, and deploy:
 
 ```sh
-kubectl apply -f k8s/base/namespace.yaml
+kubectl apply -f fmp-k8s/base/namespace.yaml
 doctl registry kubernetes-manifest "$REGISTRY_NAME" --namespace feedme | kubectl apply -f -
 kubectl patch serviceaccount default -n feedme \
   -p '{"imagePullSecrets":[{"name":"registry-'"$REGISTRY_NAME"'"}]}'
-kubectl apply -k k8s/overlays/digitalocean
+kubectl apply -k fmp-k8s/overlays/digitalocean
 kubectl -n feedme rollout status statefulset/mongodb --timeout=5m
 kubectl -n feedme rollout status deployment/backend --timeout=5m
 kubectl -n feedme rollout status deployment/frontend --timeout=5m
